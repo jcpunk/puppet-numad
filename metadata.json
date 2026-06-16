@@ -9,6 +9,10 @@
   "issues_url": "https://github.com/jcpunk/puppet-numad/issues",
   "dependencies": [
     {
+      "name": "puppetlabs/stdlib",
+      "version_requirement": ">= 9.0.0 < 11.0.0"
+    },
+    {
       "name": "puppet/systemd",
       "version_requirement": ">= 5.0.0 < 9.0.0"
     }
