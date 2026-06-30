@@ -28,7 +28,7 @@ The following parameters are available in the `numad` class:
 
 * [`package_manage`](#-numad--package_manage)
 * [`package_ensure`](#-numad--package_ensure)
-* [`package_name`](#-numad--package_name)
+* [`package_names`](#-numad--package_names)
 * [`service_name`](#-numad--service_name)
 * [`service_ensure`](#-numad--service_ensure)
 * [`service_enable`](#-numad--service_enable)
@@ -39,7 +39,7 @@ The following parameters are available in the `numad` class:
 
 Data type: `Boolean`
 
-
+Whether to manage the numad package(s). Defaults to true.
 
 Default value: `true`
 
@@ -47,23 +47,23 @@ Default value: `true`
 
 Data type: `String`
 
-
+Ensure state for the numad package(s). Defaults to 'installed'.
 
 Default value: `'installed'`
 
-##### <a name="-numad--package_name"></a>`package_name`
+##### <a name="-numad--package_names"></a>`package_names`
 
-Data type: `String`
+Data type: `Array[String]`
 
+Array of package names to manage. Defaults to ['numad'].
 
-
-Default value: `'numad'`
+Default value: `['numad']`
 
 ##### <a name="-numad--service_name"></a>`service_name`
 
 Data type: `String`
 
-
+Name of the numad service. Defaults to 'numad.service'.
 
 Default value: `'numad.service'`
 
@@ -71,7 +71,7 @@ Default value: `'numad.service'`
 
 Data type: `Stdlib::Ensure::Service`
 
-
+Ensure state for the numad service. Defaults to 'running'.
 
 Default value: `'running'`
 
@@ -79,7 +79,7 @@ Default value: `'running'`
 
 Data type: `Boolean`
 
-
+Whether to enable the numad service. Defaults to true.
 
 Default value: `true`
 
@@ -87,7 +87,7 @@ Default value: `true`
 
 Data type: `Stdlib::Absolutepath`
 
-
+Absolute path to the numad binary. Defaults to '/usr/bin/numad'.
 
 Default value: `'/usr/bin/numad'`
 
@@ -95,7 +95,7 @@ Default value: `'/usr/bin/numad'`
 
 Data type: `Optional[Array]`
 
-
+Optional array of arguments to pass to numad. Defaults to undef.
 
 Default value: `undef`
 

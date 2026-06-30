@@ -33,6 +33,42 @@ describe 'numad' do
     }
   end
 
+  context 'with package_names parameter as array' do
+    let(:facts) do
+      {
+        'path' => '/bin:/usr/bin',
+      }
+    end
+    let(:params) do
+      {
+        'package_names' => ['numad', 'numad-contrib']
+      }
+    end
+
+    it { is_expected.to compile.with_all_deps }
+    it {
+      is_expected.to contain_package('numad')
+        .with_ensure('installed')
+      is_expected.to contain_package('numad-contrib')
+        .with_ensure('installed')
+    }
+  end
+
+  context 'with package_names as non-array should fail' do
+    let(:facts) do
+      {
+        'path' => '/bin:/usr/bin',
+      }
+    end
+    let(:params) do
+      {
+        'package_names' => 'numad'
+      }
+    end
+
+    it { is_expected.to compile.and_raise_error(/parameter 'package_names' expects an Array value, got String/) }
+  end
+
   context 'when given values for arguments' do
     let(:facts) do
       {
@@ -44,6 +80,7 @@ describe 'numad' do
         'numad_arguments' => [ '-i 15', '-C 1']
       }
     end
+
     it {
       is_expected.to contain_file('/etc/systemd/system/numad.service.d/puppet.conf')
         .with_ensure('file')
@@ -55,6 +92,20 @@ describe 'numad' do
         .with_content(%r{ExecStart=$})
         .with_content(%r{ExecStart=\/usr\/bin\/numad -i 15 -C 1})
     }
-   end
+
+    it {
+      is_expected.to contain_systemd__unit_file('numad.service')
+        .with_path('/usr/lib/systemd/system')
+        .with_enable(true)
+        .with_active(true)
+    }
+
+    it {
+      is_expected.to contain_systemd__dropin_file('puppet.conf')
+        .with_unit('numad.service')
+        .with_ensure('present')
+    }
+  end
+
 
 end
