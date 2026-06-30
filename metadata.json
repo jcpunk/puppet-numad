@@ -1,6 +1,6 @@
 {
   "name": "jcpunk-numad",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "author": "Pat Riehecky",
   "summary": "Manage numad settings",
   "license": "Apache-2.0",
@@ -14,24 +14,18 @@
     },
     {
       "name": "puppet/systemd",
-      "version_requirement": ">= 5.0.0 < 9.0.0"
+      "version_requirement": ">= 7.0.0 < 10.0.0"
     }
   ],
   "operatingsystem_support": [
     {
-      "operatingsystem": "CentOS"
-    },
-    {
-      "operatingsystem": "OracleLinux"
+      "operatingsystem": "Fedora"
     },
     {
       "operatingsystem": "RedHat"
     },
     {
-      "operatingsystem": "Scientific",
-      "operatingsystemrelease": [
-        "7"
-      ]
+      "operatingsystem": "AlmaLinux"
     },
     {
       "operatingsystem": "Debian"
@@ -40,19 +34,16 @@
       "operatingsystem": "Ubuntu"
     },
     {
-      "operatingsystem": "Fedora"
-    },
-    {
       "operatingsystem": "SLES"
     }
   ],
   "requirements": [
     {
       "name": "puppet",
-      "version_requirement": ">= 6.21.0 < 9.0.0"
+      "version_requirement": ">= 8.0.0 < 9.0.0"
     }
   ],
   "pdk-version": "3.5.1 (g2719cbc)",
-  "template-url": "pdk-default#3.5.1.2",
+  "template-url": "pdk-default#3.5.1",
   "template-ref": "tags/3.5.1.2-0-gfa96b82"
 }
