@@ -42,16 +42,13 @@ class numad (
     active => $unitfile_active,
   }
 
-  if ! $numad_arguments.empty() {
-    $dropin_params = {
-      'numad_binary'    => $numad_binary,
-      'numad_arguments' => $numad_arguments,
-    }
-
-    systemd::dropin_file { 'puppet.conf':
+  if $numad_arguments and ! $numad_arguments.empty() {
+    systemd::manage_dropin { 'puppet.conf':
       unit           => $service_name,
-      content        => epp('numad/etc/systemd/system/numad.service.d/puppet.conf.epp', $dropin_params),
       notify_service => true,
+      service_entry  => {
+        'ExecStart' => ['', "${numad_binary} ${join($numad_arguments, ' ')}"],
+      },
     }
   }
 }

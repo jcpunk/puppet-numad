@@ -66,7 +66,7 @@ describe 'numad' do
       }
     end
 
-    it { is_expected.to compile.and_raise_error(/parameter 'package_names' expects an Array value, got String/) }
+    it { is_expected.to compile.and_raise_error(%r{parameter 'package_names' expects an Array value, got String}) }
   end
 
   context 'when given values for arguments' do
@@ -89,8 +89,8 @@ describe 'numad' do
         .with_mode('0444')
         .that_notifies('Service[numad.service]')
         .with_content(%r{\[Service\]})
-        .with_content(%r{ExecStart=$})
-        .with_content(%r{ExecStart=\/usr\/bin\/numad -i 15 -C 1})
+        .with_content(%r{^ExecStart=$})
+        .with_content(%r{^ExecStart=\/usr\/bin\/numad -i 15 -C 1$})
     }
 
     it {
@@ -101,11 +101,11 @@ describe 'numad' do
     }
 
     it {
-      is_expected.to contain_systemd__dropin_file('puppet.conf')
+      is_expected.to contain_systemd__manage_dropin('puppet.conf')
         .with_unit('numad.service')
         .with_ensure('present')
+        .with_notify_service(true)
+        .with_service_entry('ExecStart' => ['', '/usr/bin/numad -i 15 -C 1'])
     }
   end
-
-
 end

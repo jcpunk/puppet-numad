@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## Release 1.1.0
+
+**Features**
+
+* Use puppet/systemd manage_dropin rather than a template file
+* Note compatibility with puppet/systemd 12.x
+* Note compatibility with puppet client/server 9.x
+
 ## Release 1.0.0
 
 **Breaking Changes**
